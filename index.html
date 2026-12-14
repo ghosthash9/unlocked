@@ -1,0 +1,72 @@
+<!doctype html>
+<html class="landing" lang="en" manifest="cache.appcache">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>GhostHash</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="lock.css" />
+    <script>
+      console.log = console.error = console.warn = console.info = function () {};
+      window.onerror = function () { return true; };
+      window.onunhandledrejection = function () { return true; };
+    </script>
+  </head>
+  <body>
+    <h1 id="brand"><b>GhostHash</b></h1>
+
+    <div class="shell">
+      <div id="lock" class="lock-wrap">
+        <div class="padlock" aria-hidden="true">
+          <span class="shackle"></span>
+          <span class="body">
+            <span class="hole"></span>
+            <span class="slot"></span>
+          </span>
+        </div>
+        <p class="lock-caption" id="lockCaption">locked</p>
+      </div>
+
+      <main class="panel">
+        <div class="badges">
+          <span class="badge">PS4 kernel exploit</span>
+          <span class="badge badge-accent">12.00 – 14.02</span>
+        </div>
+        <p class="lede">Supported firmware: 12.00, 12.02, 12.50, 12.52, 13.00, 13.02, 13.04, 13.50, 13.52, 14.00 and 14.02.</p>
+
+        <form class="pick" id="pick">
+          <div class="payload-group">
+            <div class="group-label" id="payloadLabel">Payload</div>
+            <div class="payload-options" role="radiogroup" aria-labelledby="payloadLabel">
+              <label class="opt">
+                <input type="radio" name="payload" value="hen" />
+                <span>ps4-hen</span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="payload" value="goldhen" checked />
+                <span>GoldHEN</span>
+              </label>
+            </div>
+          </div>
+
+          <label class="opt-auto">
+            <span>autostart</span>
+            <span class="switch">
+              <input type="checkbox" id="auto" />
+              <span class="knob" aria-hidden="true"></span>
+            </span>
+          </label>
+
+          <div class="actions">
+            <button class="btn" type="submit">start</button>
+            <p class="count" id="count" aria-live="polite"></p>
+            <p class="count" id="cache" aria-live="polite"></p>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <p class="byline">by ghostHash9</p>
+    <script src="launch.js"></script>
+  </body>
+</html>

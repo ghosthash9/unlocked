@@ -1,0 +1,39 @@
+# Netlify _headers — mirrors serve.sh for a Netlify deploy.
+# serve.sh is the local Python server and does not run on Netlify; these rules
+# reproduce the Content-Type and Cache-Control behaviour it relies on.
+
+# Firmware payloads and patchsets: never retained in any cache.
+/*.bin
+  Cache-Control: no-store
+  Content-Type: application/octet-stream
+
+# The offline cache manifest must carry text/cache-manifest or the browser
+# ignores it and the offline cache never fills. AppCache is deprecated on
+# modern browsers but still used by the PS4's WebKit (the target) — keep it.
+/*.appcache
+  Content-Type: text/cache-manifest
+  Cache-Control: no-cache, must-revalidate
+
+# Code must be revalidated so a corrected file actually arrives (the console's
+# browser holds on to modules otherwise).
+/*.js
+  Content-Type: text/javascript
+  Cache-Control: no-cache, must-revalidate
+/*.css
+  Cache-Control: no-cache, must-revalidate
+/*.html
+  Cache-Control: no-cache, must-revalidate
+
+# Images may be cached outright; a stale picture harms nobody.
+/*.png
+  Cache-Control: public, max-age=604800
+/*.jpg
+  Cache-Control: public, max-age=604800
+/*.jpeg
+  Cache-Control: public, max-age=604800
+/*.gif
+  Cache-Control: public, max-age=604800
+/*.webp
+  Cache-Control: public, max-age=604800
+/*.ico
+  Cache-Control: public, max-age=604800

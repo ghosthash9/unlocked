@@ -1,0 +1,10 @@
+CACHE MANIFEST
+# GhostHash UI cache; large exploit resources are fetched on demand.
+
+CACHE:
+style.css #95d70c26bc85aa27b65ac98bc4d241cc
+lock.css #f2d20f7c003ef4a9cc019355a8b486bd
+launch.js #8a6a0bcb58805d253724cf9793c03275
+
+NETWORK:
+*
