@@ -4,7 +4,7 @@ Guidance for Claude Code (and contributors) working on this repository.
 
 ## Project
 
-GhostHash / Freedom-web is a static web interface served to the PlayStation 4's
+GhostHash / unlocked is a static web interface served to the PlayStation 4's
 own browser. The pages are plain static files; nothing is installed on the
 console. The repository bundles a WebKit exploit chain and homebrew-enabler
 payloads alongside the UI that launches them.
